@@ -39,6 +39,8 @@ def ready():
         raise HTTPException(status_code=503, detail="Dedicated Supabase database connection is not configured")
     from sqlalchemy import text
     from .database import engine
+import utils.transport
+import utils.session
     try:
         with engine().connect() as connection:
             connection.execute(text("select 1"))
